@@ -67,7 +67,7 @@ export default function GardenCanvas({
   const toFt = (x: number, y: number) => [round1(clamp(x / s, 0, widthFt)), round1(clamp(y / s, 0, heightFt))] as const;
 
   return (
-    <div ref={wrap} className="w-full rounded-xl overflow-hidden border bg-[#f3efe2] touch-none select-none" aria-label={label}
+    <div ref={wrap} className={`w-full rounded-xl overflow-hidden border bg-[#f3efe2] select-none ${readOnly ? "touch-pan-y" : "touch-none"}`} aria-label={label}
       onDragOver={(e) => { if (onDropPlant) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } }}
       onDrop={(e) => {
         const id = e.dataTransfer.getData("text/plant-id");
@@ -103,7 +103,7 @@ export default function GardenCanvas({
           setRect(null);
         }}>
         <Layer>
-          <Rect name="bg" x={0} y={0} width={px} height={h} fill="#f3efe2" />
+          <Rect name="bg" x={0} y={0} width={px} height={h} fill="#f3efe2" preventDefault={!readOnly} />
           {Array.from({ length: widthFt + 1 }, (_, i) => (
             <Line key={`v${i}`} points={[i * s, 0, i * s, h]} stroke="#ddd5bc" strokeWidth={i % 5 === 0 ? 1 : 0.4} listening={false} />
           ))}
@@ -130,7 +130,7 @@ export default function GardenCanvas({
             const r = Math.max(t.radius_ft * s, 5);
             const isSel = selected === t.key;
             return (
-              <Group key={t.key} x={t.x_ft * s} y={t.y_ft * s} draggable={!readOnly && tool === "move"}
+              <Group key={t.key} x={t.x_ft * s} y={t.y_ft * s} draggable={!readOnly && tool === "move"} preventDefault={!readOnly}
                 onClick={() => onSelect?.(t.key)} onTap={() => onSelect?.(t.key)}
                 onDblClick={() => onOpen?.(t.key)} onDblTap={() => onOpen?.(t.key)}
                 onDragStart={() => onSelect?.(t.key)}

@@ -9,3 +9,7 @@ next-env.d.ts
 .vercel
 *.log
 /lib/generated/
+
+# Internal planning docs (already tracked; new SPEC copies stay local)
+SPEC*.md
+DEMO_SCRIPT.md

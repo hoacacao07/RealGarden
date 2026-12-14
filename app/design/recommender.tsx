@@ -11,11 +11,11 @@ import { Input } from "@/components/ui/input";
 import { nativeSwap, type Recommendations, type Scored } from "@/lib/engine/recommend";
 import type { Plant, Region } from "@/lib/types";
 
-function Row({ s, region, onAdd, onPick, active }: { s: Scored; region: Region; onAdd: (p: Plant) => void; onPick?: (p: Plant) => void; active?: boolean }) {
+function Row({ s, region, onAdd, onPick, active, className = "" }: { s: Scored; region: Region; onAdd: (p: Plant) => void; onPick?: (p: Plant) => void; active?: boolean; className?: string }) {
   const p = s.plant;
   return (
     <li draggable onDragStart={(e) => { e.dataTransfer.setData("text/plant-id", p.id); e.dataTransfer.effectAllowed = "copy"; }}
-      className={`group rounded-xl border bg-card p-2.5 flex gap-2 items-start cursor-grab active:cursor-grabbing hover:border-primary/50 ${active ? "border-primary ring-2 ring-primary/20" : ""}`}>
+      className={`group rounded-xl border bg-card p-2.5 flex gap-2 items-start cursor-grab active:cursor-grabbing hover:border-primary/50 ${active ? "border-primary ring-2 ring-primary/20" : ""} ${className}`}>
       <GripVertical className="size-4 mt-2 text-muted-foreground/50 shrink-0" aria-hidden />
       <div className="rounded-lg bg-secondary p-1 shrink-0"><PlantIcon category={p.category} className="size-8" /></div>
       <div className="min-w-0 flex-1 space-y-1">
@@ -34,6 +34,8 @@ function Row({ s, region, onAdd, onPick, active }: { s: Scored; region: Region; 
   );
 }
 
+const MOBILE_LIMIT = 5;
+
 export function Recommender({ recs, plants, region, onAdd, onPick, activeId, ediblesOpen = false, ediblesLabel = "Edibles for the vegetable bed" }: {
   recs: Recommendations; plants: Plant[]; region: Region; onAdd: (p: Plant) => void; onPick?: (p: Plant) => void; activeId?: string | null;
   ediblesOpen?: boolean; ediblesLabel?: string;
@@ -43,6 +45,8 @@ export function Recommender({ recs, plants, region, onAdd, onPick, activeId, edi
   const [q, setQ] = useState(initialQ);
   const [showNon, setShowNon] = useState(false);
   const [showEd, setShowEd] = useState(ediblesOpen);
+  // On small screens the list sits under the canvas, so it starts short; large screens always show every plant.
+  const [showAll, setShowAll] = useState(false);
   const query = q.trim().toLowerCase();
   const scoreOf = useMemo(() => new Map([...recs.natives, ...recs.nonNatives].map((s) => [s.plant.id, s])), [recs]);
 
@@ -79,8 +83,18 @@ export function Recommender({ recs, plants, region, onAdd, onPick, activeId, edi
           {query ? "Matching natives" : "Best natives for your site"} ({natives.length})
         </p>
         <ul className="space-y-2">
-          {natives.map((s) => <Row key={s.plant.id} s={s} region={region} onAdd={onAdd} onPick={onPick} active={activeId === s.plant.id} />)}
+          {natives.map((s, i) => (
+            <Row key={s.plant.id} s={s} region={region} onAdd={onAdd} onPick={onPick} active={activeId === s.plant.id}
+              className={!showAll && !query && i >= MOBILE_LIMIT ? "hidden lg:flex" : ""} />
+          ))}
         </ul>
+        {!query && natives.length > MOBILE_LIMIT && (
+          <button onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}
+            className="lg:hidden mt-2 w-full inline-flex items-center justify-center gap-1 rounded-xl border bg-card px-3 py-2.5 text-sm font-medium hover:bg-muted">
+            {showAll ? "Show fewer" : `Show all ${natives.length} plants`}
+            <ChevronDown className={`size-4 transition ${showAll ? "rotate-180" : ""}`} aria-hidden />
+          </button>
+        )}
         {filteredOut.map((p) => (
           <p key={p.id} className="text-xs text-muted-foreground mt-2">{p.common_name} is a Florida native but not a fit here (not native to your region, too big, or salt-sensitive).</p>
         ))}
