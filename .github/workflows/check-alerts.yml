@@ -1,10 +1,10 @@
-# The one background job (spec 7.2): call the alert checker every 5 minutes. Vercel Hobby cron only runs daily.
+# The one background job (spec 7.2): call the alert checker once a month (the 1st, 12:00 UTC). Run it by hand from the Actions tab any time.
 # Repo secrets: APP_URL (e.g. https://realgarden.vercel.app) and CRON_SECRET (same value as on Vercel).
 # GitHub may delay scheduled runs by a few minutes under load; cron-job.org is an alternative.
 name: check-alerts
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "0 12 1 * *"
   workflow_dispatch: {}
 jobs:
   check:
