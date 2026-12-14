@@ -113,14 +113,14 @@ export function SiteHeader() {
           ))}
           <More items={nav.more} />
         </nav>
-        <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+        <button className="md:hidden -mr-2 p-2.5 rounded-lg hover:bg-muted" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="md:hidden border-t px-4 py-2 flex flex-col">
+        <nav aria-label="Mobile" className="md:hidden border-t px-4 py-2 flex flex-col max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain">
           {[...nav.main, ...nav.more].map((n) => (
-            <Link key={n.label} href={n.href} onClick={() => setOpen(false)} className="py-2">{n.label}</Link>
+            <Link key={n.label} href={n.href} onClick={() => setOpen(false)} className="py-3 border-b last:border-b-0 text-base">{n.label}</Link>
           ))}
         </nav>
       )}
@@ -131,7 +131,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t mt-16 bg-secondary/50 print:hidden">
-      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground space-y-2">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-24 sm:pb-8 text-sm text-muted-foreground space-y-2">
         <p>
           <strong className="text-foreground">Predictions are estimates.</strong> Confirm plant problems with your local{" "}
           <a className="underline" href="https://sfyl.ifas.ufl.edu/find-your-local-office/" target="_blank" rel="noreferrer">UF/IFAS Extension office</a>.

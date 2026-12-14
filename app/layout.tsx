@@ -19,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#2f6b4f" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${figtree.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-clip">
         <SiteHeader />
         <AlertBanner />
         <main id="main" className="flex-1">{children}</main>

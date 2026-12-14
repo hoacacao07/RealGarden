@@ -68,23 +68,23 @@ export default async function Home() {
     <div>
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,var(--accent),transparent_60%),radial-gradient(ellipse_at_bottom_left,var(--sand),transparent_55%)]" />
-        <div className="mx-auto max-w-6xl px-4 pt-14 pb-12 grid gap-10 md:grid-cols-[1.2fr_1fr] items-center">
-          <div className="space-y-6">
+        <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:pt-14 sm:pb-12 grid gap-8 md:gap-10 md:grid-cols-[1.2fr_1fr] items-center">
+          <div className="space-y-5 sm:space-y-6 min-w-0">
             <p className="inline-block rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground">For Florida yards and balconies</p>
-            <h1 className="text-4xl sm:text-5xl font-semibold leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-balance">
               A beautiful garden of your own, <span className="text-primary">planned</span>, <span className="text-[oklch(0.5_0.12_230)]">watched</span> and <span className="text-[oklch(0.52_0.16_32)]">looked after</span>.
             </h1>
-            <p className="text-lg text-muted-foreground max-w-xl">
-              Flowers, vegetables, herbs, fruit or a butterfly garden: pick a style and your ZIP code, and we do the rest.
+            <p className="text-base sm:text-lg text-muted-foreground max-w-xl">
+              Flowers, vegetables, herbs, fruit or a butterfly garden: pick you gardening style and pin your address on the Florida map, and we do the rest.
               You get the plants that thrive where you live, what to buy, and simple reminders when the weather turns.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg" className="h-11 px-5 text-base" asChild><Link href="/start">Start my garden <ArrowRight aria-hidden /></Link></Button>
-              <Button size="lg" variant="outline" className="h-11 px-5 text-base" asChild><Link href="/garden/maria">See Maria&apos;s garden</Link></Button>
-              <Button size="lg" variant="ghost" className="h-11 px-5 text-base" asChild><Link href="/garden/linh">Linh&apos;s balcony</Link></Button>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <Button size="lg" className="h-12 sm:h-11 px-5 text-base w-full sm:w-auto" asChild><Link href="/start">Start my garden <ArrowRight aria-hidden /></Link></Button>
+              <Button size="lg" variant="outline" className="h-12 sm:h-11 px-5 text-base w-full sm:w-auto" asChild><Link href="/garden/maria">See Maria&apos;s garden</Link></Button>
+              <Button size="lg" variant="ghost" className="h-12 sm:h-11 px-5 text-base w-full sm:w-auto" asChild><Link href="/garden/linh">Linh&apos;s balcony</Link></Button>
             </div>
           </div>
-          <figure className="w-full space-y-2">
+          <figure className="w-full min-w-0 space-y-2">
             <MiniCanvas width={SAMPLE_W} height={SAMPLE_H} zones={SAMPLE_ZONES} placed={samplePlaced(today)} today={today} />
             <figcaption className="text-sm text-muted-foreground text-center">
               An example garden: butterfly bed, rose border and a kitchen bed, colored by what blooms this month.
@@ -95,7 +95,7 @@ export default async function Home() {
 
       {stats && (
         <section className="mx-auto max-w-6xl px-4" aria-labelledby="maria-h">
-          <div className="rounded-2xl border bg-card p-5 space-y-4">
+          <div className="rounded-2xl border bg-card p-4 sm:p-5 space-y-4">
             <p id="maria-h" className="text-sm text-muted-foreground">
               <span className="font-medium text-foreground">Maria&apos;s butterfly garden</span> · first-time homeowner in Tampa, about 2 miles from the bay
             </p>
@@ -108,8 +108,8 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-4 py-12" aria-labelledby="loop-h">
-        <h2 id="loop-h" className="text-2xl font-semibold mb-6">How it works</h2>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:py-12" aria-labelledby="loop-h">
+        <h2 id="loop-h" className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">How it works</h2>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {LOOP.map((s, i) => (
             <li key={s.title} className="rounded-2xl border bg-card p-4 space-y-3">
@@ -129,9 +129,9 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; la
   return (
     <div className="flex items-start gap-3">
       <span className="rounded-xl bg-secondary p-2 text-primary [&_svg]:size-5">{icon}</span>
-      <div>
+      <div className="min-w-0">
         <dt className="sr-only">{label}</dt>
-        <dd className="text-3xl font-semibold tabular-nums">{value}</dd>
+        <dd className="text-2xl sm:text-3xl font-semibold tabular-nums">{value}</dd>
         <dd className="text-sm text-muted-foreground">{label}</dd>
       </div>
     </div>

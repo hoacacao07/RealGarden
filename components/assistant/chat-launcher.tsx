@@ -30,7 +30,7 @@ export function ChatLauncher() {
     <div className="print:hidden">
       {open && (
         <div role="dialog" aria-label="Ask Garden AI"
-          className="fixed z-[1002] bottom-20 right-4 left-4 sm:left-auto sm:w-[400px] h-[min(600px,calc(100vh-7rem))] rounded-2xl border bg-background shadow-2xl flex flex-col overflow-hidden">
+          className="fixed z-[1002] bottom-20 right-4 left-4 sm:left-auto sm:w-[400px] h-[min(600px,calc(100dvh-7rem))] rounded-2xl border bg-background shadow-2xl flex flex-col overflow-hidden">
           <div className="flex items-center justify-between border-b px-3 py-2 bg-secondary/50">
             <p className="font-semibold flex items-center gap-2"><Sparkles className="size-4 text-primary" aria-hidden /> Ask Garden AI</p>
             <div className="flex items-center gap-1">
@@ -49,8 +49,8 @@ export function ChatLauncher() {
         </div>
       )}
       <button onClick={() => setOpen(!open)} aria-expanded={open}
-        className="fixed z-[1002] bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg px-4 py-3 text-sm font-medium hover:bg-primary/90">
-        {open ? <X className="size-4" aria-hidden /> : <Sparkles className="size-4" aria-hidden />} {open ? "Close" : "Ask Garden AI"}
+        className="fixed z-[1002] bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg p-3.5 sm:px-4 sm:py-3 text-sm font-medium hover:bg-primary/90">
+        {open ? <X className="size-4" aria-hidden /> : <Sparkles className="size-4" aria-hidden />} <span className="sr-only sm:not-sr-only">{open ? "Close" : "Ask Garden AI"}</span>
       </button>
     </div>
   );

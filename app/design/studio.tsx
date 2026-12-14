@@ -176,11 +176,11 @@ function Workspace({ plants, active, setActive, onEditSite, router, initialTab }
       {err && <ErrorState message={err} />}
 
       <div className="grid gap-4 lg:grid-cols-[340px_1fr] items-start">
-        <aside className="lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto rounded-2xl border bg-secondary/40 p-3">
+        <aside className="order-2 lg:order-none lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto rounded-2xl border bg-secondary/40 p-3">
           <Recommender recs={model.recs} plants={plants} region={s.site!.region} onAdd={(p) => addPlant(p)} onPick={setActive} activeId={active?.id}
             ediblesOpen={s.zones.some((z) => z.kind === "edible")} ediblesLabel={s.site!.kind === "balcony" ? "Edibles for pots" : undefined} />
         </aside>
-        <Tabs value={tab} onValueChange={setTab} className="min-w-0">
+        <Tabs value={tab} onValueChange={setTab} className="order-1 lg:order-none min-w-0">
           <TabsList>
             <TabsTrigger value="plan">Plan</TabsTrigger>
             <TabsTrigger value="colors">Colors</TabsTrigger>
